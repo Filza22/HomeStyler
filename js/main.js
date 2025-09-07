@@ -348,81 +348,149 @@ $(document).ready(function () {
     $(`.product-card[data-id="${item.id}"] .wishlist-btn`).addClass("active");
   });
 
-// Rating Stars Functionality
-$(".rating-stars i").on("click", function () {
-  const rating = $(this).data("rating");
+  // Rating Stars Functionality
+  $(".rating-stars i").on("click", function () {
+    const rating = $(this).data("rating");
 
-  $(".rating-stars i").removeClass("active");
-  for (let i = 1; i <= rating; i++) {
-    $(`.rating-stars i[data-rating="${i}"]`).addClass("active");
-  }
-});
-
-// Feedback Form Submission
-$("#feedbackForm").on("submit", function (e) {
-  e.preventDefault();
-
-  const name = $("#username").val().trim();
-  const email = $("#useremail").val().trim();
-
-  // ✅ Name Validation (only alphabets)
-  const nameRegex = /^[A-Za-z\s]+$/;
-  if (!nameRegex.test(name)) {
-    alert("Please enter a valid name (only alphabets allowed).");
-    return;
-  }
-
-  // ✅ Email Validation
-  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|net|org|edu|gov|pk|info)$/i;
-  if (!emailRegex.test(email)) {
-    alert("Please enter a valid email (e.g., example@gmail.com).");
-    return;
-  }
-
-  // ✅ Allowed Domains (only these will pass)
-  const allowedDomains = ["gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "live.com"];
-  const emailDomain = email.split("@")[1].toLowerCase();
-
-  if (!allowedDomains.includes(emailDomain)) {
-    alert("Please use a valid email provider (e.g., gmail.com, yahoo.com).");
-    return;
-  }
-
-  // ✅ Rating Validation (at least one star must be selected)
-  const rating = $(".rating-stars i.active").length;
-  if (rating === 0) {
-    alert("Please rate your experience before submitting.");
-    return;
-  }
-
-
-  // Submit button handling
-  const form = $(this);
-  const submitBtn = form.find('button[type="submit"]');
-  const originalText = submitBtn.html();
-
-  // Show loading state
-  submitBtn.html('<i class="fas fa-spinner fa-spin me-2"></i>Submitting...');
-  submitBtn.prop("disabled", true);
-
-  // Simulate form submission
-  setTimeout(function () {
-    // Show success message
-    submitBtn.html('<i class="fas fa-check me-2"></i>Thank You!');
-    submitBtn.removeClass("btn-primary").addClass("btn-success");
-
-    // Reset form
-    form[0].reset();
     $(".rating-stars i").removeClass("active");
+    for (let i = 1; i <= rating; i++) {
+      $(`.rating-stars i[data-rating="${i}"]`).addClass("active");
+    }
+  });
 
-    // Reset button after 3 seconds
+  // Feedback Form Submission
+  $("#feedbackForm").on("submit", function (e) {
+    e.preventDefault();
+
+    const name = $("#username").val().trim();
+    const email = $("#useremail").val().trim();
+
+    // ✅ Name Validation (only alphabets)
+    const nameRegex = /^[A-Za-z\s]+$/;
+    if (!nameRegex.test(name)) {
+      alert("Please enter a valid name (only alphabets allowed).");
+      return;
+    }
+
+    // ✅ Email Validation
+    const emailRegex =
+      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|net|org|edu|gov|pk|info)$/i;
+    if (!emailRegex.test(email)) {
+      alert("Please enter a valid email (e.g., example@gmail.com).");
+      return;
+    }
+
+    // ✅ Allowed Domains (only these will pass)
+    const allowedDomains = [
+      "gmail.com",
+      "yahoo.com",
+      "outlook.com",
+      "hotmail.com",
+      "live.com",
+    ];
+    const emailDomain = email.split("@")[1].toLowerCase();
+
+    if (!allowedDomains.includes(emailDomain)) {
+      alert("Please use a valid email provider (e.g., gmail.com, yahoo.com).");
+      return;
+    }
+
+    // ✅ Rating Validation (at least one star must be selected)
+    const rating = $(".rating-stars i.active").length;
+    if (rating === 0) {
+      alert("Please rate your experience before submitting.");
+      return;
+    }
+
+    // Submit button handling
+    const form = $(this);
+    const submitBtn = form.find('button[type="submit"]');
+    const originalText = submitBtn.html();
+
+    // Show loading state
+    submitBtn.html('<i class="fas fa-spinner fa-spin me-2"></i>Submitting...');
+    submitBtn.prop("disabled", true);
+
+    // Simulate form submission
     setTimeout(function () {
-      submitBtn.html(originalText);
-      submitBtn.removeClass("btn-success").addClass("btn-primary");
-      submitBtn.prop("disabled", false);
-    }, 3000);
-  }, 2000);
-});
+      // Show success message
+      submitBtn.html('<i class="fas fa-check me-2"></i>Thank You!');
+      submitBtn.removeClass("btn-primary").addClass("btn-success");
+
+      // Reset form
+      form[0].reset();
+      $(".rating-stars i").removeClass("active");
+
+      // Reset button after 3 seconds
+      setTimeout(function () {
+        submitBtn.html(originalText);
+        submitBtn.removeClass("btn-success").addClass("btn-primary");
+        submitBtn.prop("disabled", false);
+      }, 3000);
+    }, 2000);
+  });
+
+  // Contact Form Submission
+  $("#contactForm").on("submit", function (e) {
+    e.preventDefault();
+
+    const name = $("#contactName").val().trim();
+    const email = $("#contactEmail").val().trim();
+    const service = $("#contactService").val();
+    const message = $("#contactMessage").val().trim();
+
+    // Name Validation (only alphabets and spaces)
+    const nameRegex = /^[A-Za-z\s]+$/;
+    if (!nameRegex.test(name)) {
+      alert(
+        "Please enter a valid name (only alphabets and spaces are allowed)."
+      );
+      return;
+    }
+
+    // Email Validation
+    const emailRegex =
+      /^[a-zA-Z0-9._%+-]+@(gmail\.com|yahoo\.com|outlook\.com)$/i;
+    if (!emailRegex.test(email)) {
+      alert(
+        "Please enter a valid email address (only Gmail allowed)."
+      );
+      return;
+    }
+
+    // Service Validation
+    if (service === "") {
+      alert("Please select a service.");
+      return;
+    }
+
+    // Message Validation
+    if (message === "") {
+      alert("Please tell us about your project.");
+      return;
+    }
+
+    // If all validation passes
+    const form = $(this);
+    const submitBtn = form.find('button[type="submit"]');
+    const originalText = submitBtn.html();
+
+    // Show loading state
+    submitBtn.html('<i class="fas fa-spinner fa-spin me-2"></i>Sending...');
+    submitBtn.prop("disabled", true);
+
+    // Simulate form submission
+    setTimeout(function () {
+      submitBtn.html('<i class="fas fa-check me-2"></i>Message Sent!');
+      submitBtn.removeClass("btn-primary").addClass("btn-success");
+      form[0].reset();
+      setTimeout(function () {
+        submitBtn.html(originalText);
+        submitBtn.removeClass("btn-success").addClass("btn-primary");
+        submitBtn.prop("disabled", false);
+      }, 3000);
+    }, 2000);
+  });
 
   // Geolocation Functionality
   $("#getLocationBtn").on("click", function () {
